@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohuya ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#ff758c,#ff2e63);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* common */
+.page{
+    display:none;
+    width:100%;
+    height:100%;
+    justify-content:center;
+    align-items:center;
+}
+
+.active{
+    display:flex;
+}
+
+/* Card */
+.card{
+    background:rgba(255,255,255,0.96);
+    width:90%;
+    max-width:420px;
+    padding:35px 25px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,0.4);
+    animation: pop 1s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(.7);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    animation: float 8s linear infinite;
+    opacity:.7;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh) scale(.6);}
+    100%{transform:translateY(-10vh) scale(1.3);}
+}
+
+.main-heart{
+    font-size:55px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.4);}
+    100%{transform:scale(1);}
+}
+
+h1{
+    color:#ff2e63;
+    margin:15px 0;
+}
+
+p{
+    color:#333;
+    font-size:17px;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+/* Buttons */
+.btn{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    margin:8px;
+    transition:.3s;
+}
+
+.yes{
+    background:#ff2e63;
+    color:white;
+}
+.yes:hover{transform:scale(1.08);}
+
+.no{
+    background:#ddd;
+}
+.no:hover{transform:translateX(60px);}
+
+/* Fireworks */
+.spark{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:red;
+    border-radius:50%;
+    animation:explode 1s infinite;
+}
+
+@keyframes explode{
+    0%{transform:scale(1);opacity:1;}
+    100%{transform:scale(4);opacity:0;}
+}
+
+footer{
+    font-size:12px;
+    color:#777;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC (works in any browser) -->
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2023/03/16/audio_2a92f1c3a3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <div class="card">
+        <div class="main-heart">❤️</div>
+        <h1>Mohuya</h1>
+        <p>
+            তুমি আসার পর থেকে  
+            আমার প্রতিটা দিনের  
+            একটা আলাদা অর্থ আছে…  
+            <br><br>
+            Mohuya,  
+            তুমি কি আমার জীবনের  
+            সবচেয়ে সুন্দর গল্পটা  
+            শুরু করবে?
+        </p>
+        <button class="btn yes" onclick="goYes()">Yes 💖</button>
+        <button class="btn no">No 😢</button>
+        <footer>Only for Mohuya ❤️</footer>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <div class="card">
+        <div class="main-heart">💍</div>
+        <h1>Forever Us</h1>
+        <p>
+            তুমি শুধু ভালোবাসা নও,  
+            তুমি আমার সাহস,  
+            তুমি আমার শান্তি…  
+            <br><br>
+            তোমার হাতটা যদি আমার হাতে থাকে,  
+            তবে হাজার ঝড়ও  
+            আমার কাছে উৎসব।  
+            <br><br>
+            Mohuya,  
+            আজ থেকে আমার প্রতিটা স্বপ্নে  
+            শুধু তুমি।  
+            <br><br>
+            <b>আমি তোমাকে মন থেকে ভালোবাসি ❤️</b>
+        </p>
+        <footer>Love You Forever 💖</footer>
+    </div>
+</div>
+
+<script>
+/* floating hearts */
+for(let i=0;i<30;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(15+Math.random()*30)+"px";
+    h.style.animationDuration=(5+Math.random()*6)+"s";
+    document.body.appendChild(h);
+}
+
+function goYes(){
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+    document.getElementById("music").play();
+
+    for(let i=0;i<25;i++){
+        let s=document.createElement("div");
+        s.className="spark";
+        s.style.left=Math.random()*100+"vw";
+        s.style.top=Math.random()*100+"vh";
+        s.style.background="hsl("+Math.random()*360+",100%,50%)";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
